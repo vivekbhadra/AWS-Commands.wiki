@@ -222,3 +222,30 @@ aws emr list-instances --cluster-id $CLUSTER_ID --query "Instances[*].{ID:Ec2Ins
 |  ig-2DFPEU7KDOU6T |  i-0db1e77a0ecccd121  |  RUNNING |  m5.xlarge |
 +-------------------+-----------------------+----------+------------+
 ```
+### Terminate All the Clusters
+```
+aws emr terminate-clusters --cluster-ids $CLUSTER_ID
+```
+### Check the Cluster Status 
+```
+aws emr describe-cluster --cluster-id $CLUSTER_ID | grep -i "State"
+            "State": "TERMINATED",
+            "StateChangeReason": {
+                    "State": "TERMINATED",
+                    "StateChangeReason": {
+                    "State": "TERMINATED",
+                    "StateChangeReason": {
+```
+### List all the clusters 
+```
+aws emr list-instances --cluster-id $CLUSTER_ID --query "Instances[*].{ID:Ec2InstanceId, Type:InstanceType, State:Status.State, Group:InstanceGroupId}" --output table
+------------------------------------------------------------------------
+|                             ListInstances                            |
++-------------------+-----------------------+-------------+------------+
+|       Group       |          ID           |    State    |   Type     |
++-------------------+-----------------------+-------------+------------+
+|  ig-3P8VCU1IU0MKH |  i-088353309bf785ef5  |  TERMINATED |  m5.xlarge |
+|  ig-3P8VCU1IU0MKH |  i-00aea65da6ca457cb  |  TERMINATED |  m5.xlarge |
+|  ig-2DFPEU7KDOU6T |  i-0db1e77a0ecccd121  |  TERMINATED |  m5.xlarge |
++-------------------+-----------------------+-------------+------------+
+```
