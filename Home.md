@@ -117,3 +117,20 @@ make_bucket: big-data-bucket-02
 $ aws s3 ls 
 2025-02-24 14:34:14 big-data-bucket-02
 ```
+### Copy files into the bucket
+```
+aws s3 cp reducer.py s3://big-data-bucket-02/   
+upload: ./reducer.py to s3://big-data-bucket-02/reducer.py   
+
+aws s3 cp mapper.py s3://big-data-bucket-02/    
+upload: ./mapper.py to s3://big-data-bucket-02/mapper.py 
+
+aws s3 cp input.txt s3://big-data-bucket-02/input/
+upload: ./input.txt to s3://big-data-bucket-02/input/input.txt 
+```
+
+### List Bucket Content 
+```
+aws s3 ls s3://big-data-bucket-02/input/
+2025-02-24 14:39:01         40 input.txt
+```
