@@ -251,3 +251,7 @@ aws emr list-instances --cluster-id $CLUSTER_ID --query "Instances[*].{ID:Ec2Ins
 ```
 ### Detach Policies from Roles
 ```
+### Delete all objects and their versions inside the bucket
+```
+aws s3 rm s3://big-data-bucket-02 --recursive
+```
