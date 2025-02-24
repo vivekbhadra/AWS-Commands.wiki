@@ -134,3 +134,15 @@ upload: ./input.txt to s3://big-data-bucket-02/input/input.txt
 aws s3 ls s3://big-data-bucket-02/input/
 2025-02-24 14:39:01         40 input.txt
 ```
+### List Roles 
+```
+aws iam list-roles | grep EMR
+"RoleName": "AWSServiceRoleForEMRCleanup",
+"Arn": "arn:aws:iam::402691950139:role/aws-service-role/elasticmapreduce.amazonaws.com/AWSServiceRoleForEMRCleanup",
+"RoleName": "EMR_AutoScaling_DefaultRole",
+"Arn": "arn:aws:iam::402691950139:role/EMR_AutoScaling_DefaultRole",
+"RoleName": "EMR_DefaultRole",
+"Arn": "arn:aws:iam::402691950139:role/EMR_DefaultRole",
+"RoleName": "EMR_EC2_DefaultRole",
+"Arn": "arn:aws:iam::402691950139:role/EMR_EC2_DefaultRole",
+```
