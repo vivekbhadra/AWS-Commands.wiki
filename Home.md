@@ -42,8 +42,7 @@ remove_bucket failed: s3://vivek-demo-s3-bucket An error occurred (BucketNotEmpt
 ```
 
 #### Empty the Bucket before deleting 
-```
-### List Objects and version inside a S3 bucket
+##### List Objects and version inside a S3 bucket
 ```
 aws s3api list-object-versions --bucket vivek-demo-s3-bucket 
 {
@@ -79,7 +78,7 @@ aws s3api list-object-versions --bucket vivek-demo-s3-bucket
 }
 ```
 
-### Deleting List of Objects in a S3 bucket
+##### Deleting List of Objects in a S3 bucket
 ```
 aws s3api delete-objects --bucket vivek-demo-s3-bucket --delete '{
     "Objects": [
