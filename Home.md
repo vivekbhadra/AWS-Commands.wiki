@@ -249,3 +249,5 @@ aws emr list-instances --cluster-id $CLUSTER_ID --query "Instances[*].{ID:Ec2Ins
 |  ig-2DFPEU7KDOU6T |  i-0db1e77a0ecccd121  |  TERMINATED |  m5.xlarge |
 +-------------------+-----------------------+-------------+------------+
 ```
+### Detach Policies from Roles
+```
