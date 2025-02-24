@@ -1,4 +1,4 @@
-Using AWS Management Console
+# Using AWS Management Console
 
     Sign in to AWS Console
         Log in to the AWS Management Console as an IAM user with sufficient privileges or as the root user.
@@ -109,4 +109,11 @@ aws s3api delete-objects --bucket vivek-demo-s3-bucket --delete '{
         }
     ]
 }
+```
+### Creating a Bucket in S3
+```
+$ aws s3 mb s3://big-data-bucket-02 --region eu-west-2 
+make_bucket: big-data-bucket-02
+$ aws s3 ls 
+2025-02-24 14:34:14 big-data-bucket-02
 ```
