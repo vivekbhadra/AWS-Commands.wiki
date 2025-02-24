@@ -18,3 +18,92 @@ Using AWS Management Console
     Verify Permissions
         Go back to the IAM Users list.
         Click on your IAM user and verify that AdministratorAccess appears under the Permissions policies tab.
+
+### List All S3 Buckets 
+```
+aws s3 ls
+2024-11-10 12:40:37 vivek-demo-s3-bucket
+2024-11-10 12:40:37 vivek-s3-bucket-origin-v1
+2024-05-02 16:08:27 vivek-s3-bucket-replica-v2
+```
+### Delete a S3 Bucket 
+```
+$ aws s3 rb s3://vivek-s3-bucket-origin-v1 --force  
+remove_bucket: vivek-s3-bucket-origin-v1
+$ aws s3 rb s3://vivek-s3-bucket-replica-v2 --force   
+remove_bucket: vivek-s3-bucket-replica-v2
+```
+### Delete a non-empty Bucket 
+```
+aws s3 rb s3://vivek-demo-s3-bucket --force 
+remove_bucket failed: s3://vivek-demo-s3-bucket An error occurred (BucketNotEmpty) when calling the DeleteBucket operation: The bucket you tried to delete is not empty. You must delete all versions in the bucket.
+```
+#### Empty the Bucket before deleting 
+```
+### List Objects and version inside a S3 bucket
+```
+aws s3api list-object-versions --bucket vivek-demo-s3-bucket 
+{
+    "DeleteMarkers": [
+        {
+            "Owner": {
+                "ID": "8210690eaadc93efaff02317686feafe47320ba73dcc989177527fe7752c6ef9"
+            },
+            "Key": "beach.jpg",
+            "VersionId": "UsPwrt3jhpJe9vlt5YBDHxzhQKrToyzV",
+            "IsLatest": true,
+            "LastModified": "2025-02-24T14:08:50+00:00"
+        },
+        {
+            "Owner": {
+                "ID": "8210690eaadc93efaff02317686feafe47320ba73dcc989177527fe7752c6ef9"
+            },
+            "Key": "coffee.jpg",
+            "VersionId": "xCyqqpsNbZfhpx_VjwxHwbMDt0Gq37.W",
+            "IsLatest": true,
+            "LastModified": "2025-02-24T14:08:50+00:00"
+        },
+        {
+            "Owner": {
+                "ID": "8210690eaadc93efaff02317686feafe47320ba73dcc989177527fe7752c6ef9"
+            },
+            "Key": "index.html",
+            "VersionId": "9HOBz8wF6xRgj9Gzkg0atMF2_bNUbSXL",
+            "IsLatest": true,
+            "LastModified": "2025-02-24T14:08:50+00:00"
+        }
+    ]
+}
+```
+### Deleting List of Objects in a S3 bucket
+```
+aws s3api delete-objects --bucket vivek-demo-s3-bucket --delete '{
+    "Objects": [
+        {"Key": "beach.jpg", "VersionId": "UsPwrt3jhpJe9vlt5YBDHxzhQKrToyzV"},
+        {"Key": "coffee.jpg", "VersionId": "xCyqqpsNbZfhpx_VjwxHwbMDt0Gq37.W"},
+        {"Key": "index.html", "VersionId": "9HOBz8wF6xRgj9Gzkg0atMF2_bNUbSXL"}
+    ]
+}'
+{
+    "Deleted": [
+        {
+            "Key": "beach.jpg",
+            "VersionId": "UsPwrt3jhpJe9vlt5YBDHxzhQKrToyzV",
+            "DeleteMarker": true,
+            "DeleteMarkerVersionId": "UsPwrt3jhpJe9vlt5YBDHxzhQKrToyzV"
+        },
+        {
+            "Key": "index.html",
+            "VersionId": "9HOBz8wF6xRgj9Gzkg0atMF2_bNUbSXL",
+            "DeleteMarker": true,
+            "DeleteMarkerVersionId": "9HOBz8wF6xRgj9Gzkg0atMF2_bNUbSXL"
+        },
+        {
+            "Key": "coffee.jpg",
+            "VersionId": "xCyqqpsNbZfhpx_VjwxHwbMDt0Gq37.W",
+            "DeleteMarker": true,
+            "DeleteMarkerVersionId": "xCyqqpsNbZfhpx_VjwxHwbMDt0Gq37.W"
+        }
+    ]
+}
+```
