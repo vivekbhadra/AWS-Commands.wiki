@@ -204,4 +204,21 @@ aws iam create-instance-profile --instance-profile-name EMR_EC2_DefaultRole
     }
 }
 ```
+### Add Role to the Instance Profile
+```
+aws iam add-role-to-instance-profile --instance-profile-name EMR_EC2_DefaultRole --role-name EMR_EC2_DefaultRole
+```
 
+### Listing all the clusters
+```
+aws emr list-instances --cluster-id $CLUSTER_ID --query "Instances[*].{ID:Ec2InstanceId, Type:InstanceType, State:Status.State, Group:InstanceGroupId}" --output table
+---------------------------------------------------------------------
+|                           ListInstances                           |
++-------------------+-----------------------+----------+------------+
+|       Group       |          ID           |  State   |   Type     |
++-------------------+-----------------------+----------+------------+
+|  ig-3P8VCU1IU0MKH |  i-088353309bf785ef5  |  RUNNING |  m5.xlarge |
+|  ig-3P8VCU1IU0MKH |  i-00aea65da6ca457cb  |  RUNNING |  m5.xlarge |
+|  ig-2DFPEU7KDOU6T |  i-0db1e77a0ecccd121  |  RUNNING |  m5.xlarge |
++-------------------+-----------------------+----------+------------+
+```
