@@ -146,3 +146,46 @@ aws iam list-roles | grep EMR
 "RoleName": "EMR_EC2_DefaultRole",
 "Arn": "arn:aws:iam::402691950139:role/EMR_EC2_DefaultRole",
 ```
+## Create EMR_DefaultRole (EMR Service Role)
+### Create the Role
+```
+aws iam create-role --role-name EMR_DefaultRole \
+    --assume-role-policy-document '{
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Effect": "Allow",
+                "Principal": {
+                    "Service": "elasticmapreduce.amazonaws.com"
+                },
+                "Action": "sts:AssumeRole"
+            }
+        ]
+    }'
+{
+    "Role": {
+        "Path": "/",
+        "RoleName": "EMR_DefaultRole",
+        "RoleId": "AROAV3QSPQY5W4HK6ACXP",
+        "Arn": "arn:aws:iam::402691950139:role/EMR_DefaultRole",
+        "CreateDate": "2025-02-24T15:04:59+00:00",
+        "AssumeRolePolicyDocument": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Effect": "Allow",
+                    "Principal": {
+                        "Service": "elasticmapreduce.amazonaws.com"
+                    },
+                    "Action": "sts:AssumeRole"
+                }
+            ]
+        }
+    }
+}
+```
+### Attach Required Policy
+```
+aws iam attach-role-policy --role-name EMR_DefaultRole \
+    --policy-arn arn:aws:iam::aws:policy/service-role/AmazonElasticMapReduceRole
+```
