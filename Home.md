@@ -26,6 +26,7 @@ aws s3 ls
 2024-11-10 12:40:37 vivek-s3-bucket-origin-v1
 2024-05-02 16:08:27 vivek-s3-bucket-replica-v2
 ```
+
 ### Delete a S3 Bucket 
 ```
 $ aws s3 rb s3://vivek-s3-bucket-origin-v1 --force  
@@ -33,11 +34,13 @@ remove_bucket: vivek-s3-bucket-origin-v1
 $ aws s3 rb s3://vivek-s3-bucket-replica-v2 --force   
 remove_bucket: vivek-s3-bucket-replica-v2
 ```
+
 ### Delete a non-empty Bucket 
 ```
 aws s3 rb s3://vivek-demo-s3-bucket --force 
 remove_bucket failed: s3://vivek-demo-s3-bucket An error occurred (BucketNotEmpty) when calling the DeleteBucket operation: The bucket you tried to delete is not empty. You must delete all versions in the bucket.
 ```
+
 #### Empty the Bucket before deleting 
 ```
 ### List Objects and version inside a S3 bucket
@@ -75,6 +78,7 @@ aws s3api list-object-versions --bucket vivek-demo-s3-bucket
     ]
 }
 ```
+
 ### Deleting List of Objects in a S3 bucket
 ```
 aws s3api delete-objects --bucket vivek-demo-s3-bucket --delete '{
