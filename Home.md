@@ -189,3 +189,19 @@ aws iam create-role --role-name EMR_DefaultRole \
 aws iam attach-role-policy --role-name EMR_DefaultRole \
     --policy-arn arn:aws:iam::aws:policy/service-role/AmazonElasticMapReduceRole
 ```
+### Create an Instance Profile
+An instance profile is needed to associate the role with EC2 instances.  
+```
+aws iam create-instance-profile --instance-profile-name EMR_EC2_DefaultRole
+{
+    "InstanceProfile": {
+        "Path": "/",
+        "InstanceProfileName": "EMR_EC2_DefaultRole",
+        "InstanceProfileId": "AIPAV3QSPQY5TCCGZEZPG",
+        "Arn": "arn:aws:iam::402691950139:instance-profile/EMR_EC2_DefaultRole",
+        "CreateDate": "2025-02-24T15:08:13+00:00",
+        "Roles": []
+    }
+}
+```
+
